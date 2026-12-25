@@ -97,6 +97,9 @@ const words = {
   viewPhoto: ["Your prescription photo", "Litrato ng reseta mo"],
   stopMed: ["Remove this medicine", "Alisin ang gamot na ito"],
   stopMedAsk: ["Remove this medicine and its reminders?", "Alisin ang gamot na ito at ang mga paalala nito?"],
+  readAloud: ["Read aloud", "Basahin"],
+  noVoice: ["This phone has no voice for this language, so nothing was read aloud.", "Walang boses para sa wikang ito sa telepono mo, kaya walang binasa."],
+  noSpeech: ["This phone cannot read aloud.", "Hindi kayang magbasa nang malakas ng telepono mo."],
 } satisfies Record<string, [string, string]>;
 
 export type Word = keyof typeof words;

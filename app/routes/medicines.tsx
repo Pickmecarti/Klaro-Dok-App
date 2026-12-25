@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import { DoseList } from "@/components/klaro/DoseList";
+import { ReadAloud } from "@/components/klaro/ReadAloud";
 import {
   Big,
   Card,
@@ -42,6 +43,9 @@ export default function MedicinesRoute() {
               </div>
             ))}
           </dl>
+          <ReadAloud
+            text={[m.name, m.dosage, m.times.map(time).join(", ")].join(". ")}
+          />
           <Big variant="quiet" onClick={() => setRemoving(m.id)}>
             {t("stopMed")}
           </Big>

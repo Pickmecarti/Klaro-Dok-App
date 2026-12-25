@@ -4,6 +4,7 @@ import { useState } from "react";
 import { markTaken, todaysDoses, type KlaroState } from "@/lib/klaro/store";
 
 import { Confirmation } from "./Shell";
+import { ReadAloud } from "./ReadAloud";
 import { Big, Card, Modal, useT } from "./ui";
 
 export function DoseList({ state }: { state: KlaroState }) {
@@ -21,6 +22,9 @@ export function DoseList({ state }: { state: KlaroState }) {
           <p className="text-3xl font-bold text-primary">{time(d.time)}</p>
           <p className="text-xl font-bold">{d.medicine.name}</p>
           <p>{d.medicine.dosage}</p>
+          <ReadAloud
+            text={[d.medicine.name, d.medicine.dosage, time(d.time)].join(". ")}
+          />
           {d.taken ? (
             <p className="flex items-center gap-2 text-xl font-bold text-primary">
               <IconCheck stroke={3} aria-hidden /> {t("takenAt")}
