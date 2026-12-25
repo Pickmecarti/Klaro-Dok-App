@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 
 import { Confirmation, FamilyNotice } from "@/components/klaro/Shell";
+import { DatePicker, TimePicker } from "@/components/klaro/Pickers";
 import {
   Big,
   Card,
@@ -44,6 +45,8 @@ export default function AppointmentsRoute() {
   const [dialog, setDialog] = useState<"add" | "saved" | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [pickedDate, setPickedDate] = useState("");
+  const [pickedTime, setPickedTime] = useState("09:00");
   if (!state?.profile) return null;
 
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
@@ -79,6 +82,8 @@ export default function AppointmentsRoute() {
       <Big
         onClick={() => {
           setError(false);
+          setPickedDate(selected ?? "");
+          setPickedTime("09:00");
           setDialog("add");
         }}
       >
@@ -161,14 +166,16 @@ export default function AppointmentsRoute() {
           <form onSubmit={save} noValidate className="space-y-4">
             <Field label={t("doctor")} name="doctor" />
             <Field label={t("location")} name="location" />
-            <Field
-              label={t("date")}
-              name="date"
-              type="date"
-              min={dayKey()}
-              defaultValue={selected ?? ""}
-            />
-            <Field label={t("time")} name="time" type="time" />
+            <div className="space-y-2">
+              <span className="block text-lg font-bold">{t("date")}</span>
+              <DatePicker value={pickedDate} onChange={setPickedDate} />
+            </div>
+            <div className="space-y-2">
+              <span className="block text-lg font-bold">{t("time")}</span>
+              <TimePicker value={pickedTime} onChange={setPickedTime} />
+            </div>
+            <input type="hidden" name="date" value={pickedDate} />
+            <input type="hidden" name="time" value={pickedTime} />
             {error && (
               <p role="alert" className="font-bold text-destructive">
                 {t("fillAll")}

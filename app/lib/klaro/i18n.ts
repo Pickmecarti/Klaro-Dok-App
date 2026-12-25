@@ -50,6 +50,8 @@ const words = {
   fillAll: ["Please fill in every box with a date and time that has not passed.", "Punan ang lahat, at pumili ng petsa at oras na hindi pa lumilipas."],
   prevMonth: ["Before", "Nakaraan"],
   nextMonth: ["Next", "Susunod"],
+  hour: ["Hour", "Oras"],
+  minute: ["Minute", "Minuto"],
   noneThatDay: ["No check-up on this day.", "Walang check-up sa araw na ito."],
   remove: ["Remove", "Alisin"],
   removeAsk: ["Remove this?", "Alisin ito?"],
