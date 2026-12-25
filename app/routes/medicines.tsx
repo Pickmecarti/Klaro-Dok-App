@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import { DoseList } from "@/components/klaro/DoseList";
+import { PillPhotoEditor } from "@/components/klaro/PillPhoto";
 import { ReadAloud } from "@/components/klaro/ReadAloud";
 import {
   Big,
@@ -29,6 +30,7 @@ export default function MedicinesRoute() {
       {state.medicines.map((m) => (
         <Card key={m.id}>
           <h2 className="text-2xl font-bold text-primary">{m.name}</h2>
+          <PillPhotoEditor medicine={m} />
           <p>{m.details}</p>
           <dl className="space-y-1">
             {[

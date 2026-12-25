@@ -114,6 +114,16 @@ const words = {
   fastOn: ["Demo speed: seconds", "Bilis ng demo: segundo"],
   fastOff: ["Demo speed: normal", "Bilis ng demo: normal"],
   fastHelp: ["Demo speed makes the waits seconds instead of 15 minutes.", "Sa bilis ng demo, segundo ang hintay imbes na 15 minuto."],
+  pillPhoto: ["Photo of the tablet or box", "Litrato ng tableta o kahon"],
+  noPillPhoto: ["No photo yet", "Wala pang litrato"],
+  pillPhotoHelp: ["A photo helps you find this medicine. The name and amount above are what to follow.", "Nakakatulong ang litrato para makita ang gamot. Ang pangalan at dami sa itaas ang sundin."],
+  checkPhoto: ["Is this the right medicine?", "Tama ba ang gamot na ito?"],
+  savePhoto: ["Yes, this is the right medicine. Save photo", "Oo, ito ang tamang gamot. I-save ang litrato"],
+  retakePhoto: ["No, choose another photo", "Hindi, pumili ng ibang litrato"],
+  removePhoto: ["Remove photo", "Alisin ang litrato"],
+  removePhotoAsk: ["Remove this photo? The medicine stays.", "Alisin ang litrato? Mananatili ang gamot."],
+  photoReadFail: ["We could not open this photo. Please try another.", "Hindi mabuksan ang litrato. Pumili ng iba."],
+  photoSaveFail: ["Your phone could not save this photo. Try another photo, or remove a photo from another medicine.", "Hindi ma-save ng telepono ang litrato. Subukan ang ibang litrato, o alisin ang litrato ng ibang gamot."],
 } satisfies Record<string, [string, string]>;
 
 export type Word = keyof typeof words;

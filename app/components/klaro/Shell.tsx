@@ -27,6 +27,7 @@ import {
 } from "@/lib/klaro/store";
 import { cn } from "@/lib/utils";
 
+import { PillPhoto } from "./PillPhoto";
 import { Big, Field, Modal, Title, useT } from "./ui";
 
 const HOUR = 3_600_000;
@@ -126,6 +127,7 @@ function Reminder({ state }: { state: KlaroState }) {
       <Modal key="dose">
         <IconPill size={64} className="mx-auto text-primary" aria-hidden />
         <Title>{t(popup.again ? "againTitle" : "timeForMed")}</Title>
+        <PillPhoto photo={m.pillPhoto} />
         <p className="text-2xl font-bold">{m.name}</p>
         <p className="rounded-2xl bg-sun p-4 text-2xl font-bold text-sun-foreground">
           {m.dosage} · {time(popup.time)}

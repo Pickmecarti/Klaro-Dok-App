@@ -27,6 +27,7 @@ export interface Medicine extends Omit<DraftMedicine, "unclear"> {
   patientName: string;
   prescriptionDate: string;
   confirmedAt: number;
+  pillPhoto?: string;
 }
 export interface Appointment {
   id: string;
@@ -113,6 +114,23 @@ export function useKlaro() {
 
 export function resetAll() {
   update(() => empty);
+}
+
+/** Returns false, and keeps the old photo, when the phone could not save the change. */
+export function setPillPhoto(id: string, pillPhoto: string | null) {
+  const before = load();
+  const saved = update((s) => ({
+    medicines: s.medicines.map((m) => {
+      if (m.id !== id) return m;
+      const { pillPhoto: _, ...rest } = m;
+      return pillPhoto ? { ...rest, pillPhoto } : rest;
+    }),
+  }));
+  if (!saved) {
+    state = before;
+    listeners.forEach((l) => l());
+  }
+  return saved;
 }
 
 export const newId = () => Math.random().toString(36).slice(2, 10);
