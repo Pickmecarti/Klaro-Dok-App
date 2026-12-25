@@ -1,10 +1,10 @@
 {
-  "name": "App",
-  "short_name": "App",
-  "description": "Agent-Native app starter ready to customize",
+  "name": "Klaro, Dok!",
+  "short_name": "Klaro, Dok!",
+  "description": "Leave the clinic ready.",
   "start_url": "./",
-  "background_color": "#111111",
-  "theme_color": "#18181B",
+  "background_color": "#f7f9fb",
+  "theme_color": "#0d695f",
   "icons": [
     {
       "src": "icon-192.svg",

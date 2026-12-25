@@ -1,9 +1,17 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-serif-display";
 
 @import "tailwindcss";
 @import "@agent-native/toolkit/styles.css";
 
 @source "./**/*.{ts,tsx}";
+
+@theme inline {
+  --font-display: "DM Serif Display", serif;
+  --color-sun: hsl(var(--sun));
+  --color-sun-foreground: hsl(var(--sun-foreground));
+}
 
 :root {
   --background: 0 0% 100%;
@@ -277,4 +285,33 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.34);
+}
+
+:root:root,
+:root.dark {
+  color-scheme: light;
+  --background: 204 33% 98%;
+  --foreground: 219 57% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 219 57% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 219 57% 9%;
+  --primary: 174 79% 23%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 168 45% 92%;
+  --secondary-foreground: 219 57% 9%;
+  --muted: 204 24% 92%;
+  --muted-foreground: 217 20% 30%;
+  --accent: 168 45% 92%;
+  --accent-foreground: 219 57% 9%;
+  --destructive: 0 72% 38%;
+  --border: 214 20% 78%;
+  --input: 215 16% 45%;
+  --ring: 219 57% 9%;
+  --sun: 46 100% 68%;
+  --sun-foreground: 219 57% 9%;
+}
+
+body {
+  font-family: "DM Sans Variable", sans-serif;
 }

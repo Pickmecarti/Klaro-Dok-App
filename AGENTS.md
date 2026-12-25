@@ -44,3 +44,13 @@ Before building common workspace or agent UI, read `agent-native-toolkit`; for s
 ## App quality
 
 Apply the five stages in `app-quality-bar` before presenting changed workflows as ready. Keep the design decisions in `DESIGN.md` and routing and actions in `app.manifest.ts`. Use the 12-row blind visual review and 60-second Playwright walkthrough against the running app.
+
+## Klaro, Dok! (this app)
+
+Patient-only, senior-friendly phone web app; English and Filipino (`app/lib/klaro/i18n.ts`).
+
+- No login, one patient per phone: all records stay in the browser (`app/lib/klaro/store.ts`), not SQL. This is deliberate and overrides the SQL rule above.
+- A medicine enters the tracker only through `confirmByDoctor()`, after patient review.
+- Unclear prescription text is flagged, never guessed (`actions/read-prescription.ts`).
+- Reminders work only while the app is open; the family message is a labeled demo.
+- Look: deep teal, off-white, yellow highlight, DM Sans and DM Serif Display, one light theme.
