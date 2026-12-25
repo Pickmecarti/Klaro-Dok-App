@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { DoseList } from "@/components/klaro/DoseList";
 import { PillPhotoEditor } from "@/components/klaro/PillPhoto";
 import { ReadAloud } from "@/components/klaro/ReadAloud";
+import { RefillPanel } from "@/components/klaro/RefillPanel";
 import {
   Big,
   Card,
@@ -48,6 +49,7 @@ export default function MedicinesRoute() {
           <ReadAloud
             text={[m.name, m.dosage, m.times.map(time).join(", ")].join(". ")}
           />
+          <RefillPanel medicine={m} state={state} />
           <Big variant="quiet" onClick={() => setRemoving(m.id)}>
             {t("stopMed")}
           </Big>

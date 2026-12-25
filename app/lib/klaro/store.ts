@@ -28,6 +28,8 @@ export interface Medicine extends Omit<DraftMedicine, "unclear"> {
   prescriptionDate: string;
   confirmedAt: number;
   pillPhoto?: string;
+  stock?: { units: number; asOf: number };
+  courseEnd?: string;
 }
 export interface Appointment {
   id: string;
@@ -116,21 +118,34 @@ export function resetAll() {
   update(() => empty);
 }
 
-/** Returns false, and keeps the old photo, when the phone could not save the change. */
-export function setPillPhoto(id: string, pillPhoto: string | null) {
+/** Returns false, and keeps the previous medicine, when the phone could not save the change. */
+function editMedicine(id: string, change: (m: Medicine) => Medicine) {
   const before = load();
   const saved = update((s) => ({
-    medicines: s.medicines.map((m) => {
-      if (m.id !== id) return m;
-      const { pillPhoto: _, ...rest } = m;
-      return pillPhoto ? { ...rest, pillPhoto } : rest;
-    }),
+    medicines: s.medicines.map((m) => (m.id === id ? change(m) : m)),
   }));
   if (!saved) {
     state = before;
     listeners.forEach((l) => l());
   }
   return saved;
+}
+
+export function setPillPhoto(id: string, pillPhoto: string | null) {
+  return editMedicine(id, ({ pillPhoto: _, ...m }) =>
+    pillPhoto ? { ...m, pillPhoto } : m,
+  );
+}
+
+/** Sets how many units are left right now; later taken doses are subtracted from this. */
+export function setStock(id: string, units: number) {
+  return editMedicine(id, (m) => ({ ...m, stock: { units, asOf: Date.now() } }));
+}
+
+export function setCourseEnd(id: string, courseEnd: string | null) {
+  return editMedicine(id, ({ courseEnd: _, ...m }) =>
+    courseEnd ? { ...m, courseEnd } : m,
+  );
 }
 
 export const newId = () => Math.random().toString(36).slice(2, 10);
