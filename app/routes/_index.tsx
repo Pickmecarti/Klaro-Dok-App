@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import { DoseList } from "@/components/klaro/DoseList";
+import { FamilySettings } from "@/components/klaro/FamilySettings";
 import {
   Big,
   Card,
@@ -17,6 +18,7 @@ import {
   dayKey,
   doseKey,
   resetAll,
+  showReminder,
   update,
   upcomingAppointments,
   useKlaro,
@@ -47,9 +49,12 @@ export default function HomeRoute() {
       .flatMap((m) => m.times.map((at) => ({ id: m.id, at })))
       .find((d) => !state.taken[doseKey(d.id, date, d.at)]);
     if (dose)
-      update(() => ({
-        popup: { type: "dose", medicineId: dose.id, date, time: dose.at },
-      }));
+      showReminder(doseKey(dose.id, date, dose.at), {
+        type: "dose",
+        medicineId: dose.id,
+        date,
+        time: dose.at,
+      });
   };
 
   return (
@@ -105,6 +110,8 @@ export default function HomeRoute() {
 
       <DoseList state={state} />
 
+      <FamilySettings profile={state.profile} />
+
       <details className="rounded-2xl border border-dashed p-4">
         <summary className="cursor-pointer font-bold">{t("demo")}</summary>
         <div className="mt-3 space-y-3">
@@ -127,6 +134,15 @@ export default function HomeRoute() {
           >
             {t("demoAppt")}
           </Big>
+          <Big
+            variant="secondary"
+            onClick={() =>
+              update((s) => ({ fastDemo: !s.fastDemo }))
+            }
+          >
+            {state.fastDemo ? t("fastOn") : t("fastOff")}
+          </Big>
+          <p className="text-base">{t("fastHelp")}</p>
           <Big variant="quiet" onClick={() => setErasing(true)}>
             {t("demoReset")}
           </Big>

@@ -5,19 +5,23 @@ import {
   IconLanguage,
   IconPill,
   IconScan,
+  IconUsers,
 } from "@tabler/icons-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router";
 
 import {
   at,
+  canAlert,
   dayKey,
   doseKey,
   markTaken,
+  showReminder,
   todaysDoses,
   update,
   upcomingAppointments,
   useKlaro,
+  waitMs,
   type KlaroState,
   type Popup,
 } from "@/lib/klaro/store";
@@ -29,17 +33,30 @@ const HOUR = 3_600_000;
 
 function nextPopup(s: KlaroState): [string, Popup] | null {
   const now = Date.now();
+  const wait = waitMs(s);
   for (const d of todaysDoses(s)) {
+    if (d.taken) continue;
     const key = doseKey(d.medicine.id, d.date, d.time);
     const due = at(d.date, d.time);
-    const snoozedUntil = s.reminded[key];
-    if (d.taken || now < due || now > due + HOUR) continue;
+    const dose = { medicineId: d.medicine.id, date: d.date, time: d.time };
+    const snoozed = s.reminded[key];
     // 0 means already shown and waiting for an answer.
-    if (snoozedUntil === undefined || (snoozedUntil && snoozedUntil <= now))
-      return [
-        key,
-        { type: "dose", medicineId: d.medicine.id, date: d.date, time: d.time },
-      ];
+    const ready = snoozed === undefined || (snoozed > 0 && snoozed <= now);
+    const f = s.followUps[key];
+    if (!f) {
+      if (ready && now >= due && now <= due + HOUR)
+        return [key, { type: "dose", ...dose }];
+      continue;
+    }
+    if (!f.again) {
+      if (now >= f.shownAt + wait)
+        return [key, { type: "dose", ...dose, again: true }];
+      if (ready) return [key, { type: "dose", ...dose }];
+      continue;
+    }
+    if (!f.alertedAt && now >= f.again + wait && canAlert(s))
+      return [key, { type: "family", ...dose }];
+    if (ready) return [key, { type: "dose", ...dose, again: true }];
   }
   for (const a of upcomingAppointments(s)) {
     const left = at(a.date, a.time) - now;
@@ -58,14 +75,10 @@ function useReminders(state: KlaroState | null) {
     const check = () => {
       if (state.popup) return;
       const next = nextPopup(state);
-      if (!next) return;
-      update((s) => ({
-        popup: next[1],
-        reminded: { ...s.reminded, [next[0]]: 0 },
-      }));
+      if (next) showReminder(next[0], next[1]);
     };
     check();
-    const timer = setInterval(check, 10_000);
+    const timer = setInterval(check, 5_000);
     return () => clearInterval(timer);
   }, [state]);
 }
@@ -112,7 +125,7 @@ function Reminder({ state }: { state: KlaroState }) {
     return (
       <Modal key="dose">
         <IconPill size={64} className="mx-auto text-primary" aria-hidden />
-        <Title>{t("timeForMed")}</Title>
+        <Title>{t(popup.again ? "againTitle" : "timeForMed")}</Title>
         <p className="text-2xl font-bold">{m.name}</p>
         <p className="rounded-2xl bg-sun p-4 text-2xl font-bold text-sun-foreground">
           {m.dosage} · {time(popup.time)}
@@ -132,13 +145,36 @@ function Reminder({ state }: { state: KlaroState }) {
               popup: null,
               reminded: {
                 ...s.reminded,
-                [doseKey(m.id, popup.date, popup.time)]: Date.now() + HOUR / 6,
+                [doseKey(m.id, popup.date, popup.time)]: Date.now() + waitMs(s, HOUR / 6),
               },
             }))
           }
         >
           {t("later")}
         </Big>
+      </Modal>
+    );
+  }
+
+  if (popup.type === "family") {
+    const m = state.medicines.find((x) => x.id === popup.medicineId);
+    if (!m) return null;
+    return (
+      <Modal key="family">
+        <IconUsers size={64} className="mx-auto text-primary" aria-hidden />
+        <p className="rounded-xl bg-muted p-3 text-center text-lg font-bold">
+          {t("simAlert")}
+        </p>
+        <Title>{t("familyAlertTitle")}</Title>
+        <p className="text-xl">{t("alertBody")}</p>
+        <p className="text-xl font-bold">
+          {m.name} · {time(popup.time)}
+        </p>
+        <p className="text-lg">
+          {t("alertTo")} {state.profile?.familyContact}
+        </p>
+        <p className="text-base">{t("demoNoText")}</p>
+        <Big onClick={close}>{t("ok")}</Big>
       </Modal>
     );
   }
@@ -184,8 +220,13 @@ function Setup() {
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name")).trim();
     if (!name) return setError(true);
+    const family = String(data.get("family")).trim();
     update(() => ({
-      profile: { name, familyContact: String(data.get("family")).trim() },
+      profile: {
+        name,
+        familyContact: family,
+        familyAlert: family !== "" && data.get("alert") === "on",
+      },
     }));
   };
   return (
@@ -205,6 +246,19 @@ function Setup() {
         type="tel"
         autoComplete="off"
       />
+      <label className="flex items-start gap-3 text-lg font-bold">
+        <input
+          type="checkbox"
+          name="alert"
+          className="mt-1 size-6 shrink-0 accent-primary"
+        />
+        <span>
+          {t("alertAsk")}
+          <span className="block text-base font-normal">
+            {t("alertAskHelp")}
+          </span>
+        </span>
+      </label>
       {error && (
         <p role="alert" className="text-lg font-bold text-destructive">
           {t("nameNeeded")}

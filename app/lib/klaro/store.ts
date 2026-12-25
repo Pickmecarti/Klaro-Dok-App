@@ -35,18 +35,26 @@ export interface Appointment {
   date: string;
   time: string;
 }
+export interface FollowUp {
+  shownAt: number;
+  again?: number;
+  alertedAt?: number;
+}
 export type Popup =
-  | { type: "dose"; medicineId: string; date: string; time: string }
+  | { type: "dose"; medicineId: string; date: string; time: string; again?: boolean }
+  | { type: "family"; medicineId: string; date: string; time: string }
   | { type: "appointment"; id: string; when: "day" | "soon" };
 
 export interface KlaroState {
   lang: Lang;
-  profile: { name: string; familyContact: string } | null;
+  profile: { name: string; familyContact: string; familyAlert: boolean } | null;
   appointments: Appointment[];
   medicines: Medicine[];
   draft: Draft | null;
   taken: Record<string, number>;
   reminded: Record<string, number>;
+  followUps: Record<string, FollowUp>;
+  fastDemo: boolean;
   popup: Popup | null;
 }
 
@@ -59,6 +67,8 @@ const empty: KlaroState = {
   draft: null,
   taken: {},
   reminded: {},
+  followUps: {},
+  fastDemo: false,
   popup: null,
 };
 
@@ -142,6 +152,13 @@ export const UNDO_MS = 10 * 60 * 1000;
 export const canUndo = (takenAt: number, now = Date.now()) =>
   now - takenAt < UNDO_MS;
 
+export const FAST_MS = 10_000;
+export const FOLLOW_UP_MS = 15 * 60_000;
+export const waitMs = (s: KlaroState, normal = FOLLOW_UP_MS) =>
+  s.fastDemo ? FAST_MS : normal;
+export const canAlert = (s: KlaroState) =>
+  !!s.profile?.familyAlert && !!s.profile.familyContact;
+
 export function markTaken(id: string, date: string, time: string) {
   const key = doseKey(id, date, time);
   if (load().taken[key]) return;
@@ -158,6 +175,29 @@ export function undoTaken(id: string, date: string, time: string) {
   update((s) => {
     const { [key]: _, ...taken } = s.taken;
     return { taken };
+  });
+}
+
+/** Opens a reminder and records when it first appeared, so follow-up timing starts there. */
+export function showReminder(key: string, popup: Popup) {
+  update((s) => {
+    const now = Date.now();
+    if (popup.type === "appointment")
+      return { popup, reminded: { ...s.reminded, [key]: 0 } };
+    const f = s.followUps[key] ?? { shownAt: now };
+    if (popup.type === "family")
+      return {
+        popup,
+        followUps: { ...s.followUps, [key]: { ...f, alertedAt: now } },
+      };
+    return {
+      popup,
+      reminded: { ...s.reminded, [key]: 0 },
+      followUps: {
+        ...s.followUps,
+        [key]: popup.again ? { ...f, again: f.again ?? now } : f,
+      },
+    };
   });
 }
 

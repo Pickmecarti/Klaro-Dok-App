@@ -102,6 +102,18 @@ const words = {
   readAloud: ["Read aloud", "Basahin"],
   noVoice: ["This phone has no voice for this language, so nothing was read aloud.", "Walang boses para sa wikang ito sa telepono mo, kaya walang binasa."],
   noSpeech: ["This phone cannot read aloud.", "Hindi kayang magbasa nang malakas ng telepono mo."],
+  againTitle: ["Reminder again: did you take this?", "Paalala ulit: nainom mo na ba ito?"],
+  simAlert: ["SIMULATED: this is not a real message", "SIMULASYON: hindi ito totoong mensahe"],
+  familyAlertTitle: ["Family alert", "Alerto sa pamilya"],
+  alertBody: ["This dose has not been marked as taken in the app. This does not mean it was definitely missed.", "Hindi pa namarkahan sa app na nainom na ang gamot na ito. Hindi ibig sabihin na tiyak na nalaktawan ito."],
+  alertTo: ["Family member who would be told:", "Kapamilyang aabisuhan:"],
+  alertAsk: ["Alert my family if a dose is not marked", "Ipaalam sa pamilya ko kung hindi namarkahan ang gamot"],
+  alertAskHelp: ["Only works with a family number. Right now it is a demo, so no real message is sent.", "Gumagana lang kung may numero ng pamilya. Demo pa ito, kaya walang totoong mensaheng naipapadala."],
+  familySaved: ["Saved.", "Na-save."],
+  save: ["Save", "I-save"],
+  fastOn: ["Demo speed: seconds", "Bilis ng demo: segundo"],
+  fastOff: ["Demo speed: normal", "Bilis ng demo: normal"],
+  fastHelp: ["Demo speed makes the waits seconds instead of 15 minutes.", "Sa bilis ng demo, segundo ang hintay imbes na 15 minuto."],
 } satisfies Record<string, [string, string]>;
 
 export type Word = keyof typeof words;
