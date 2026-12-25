@@ -47,7 +47,7 @@ Apply the five stages in `app-quality-bar` before presenting changed workflows a
 
 ## Klaro, Dok! (this app)
 
-Patient-only, senior-friendly phone web app; English and Filipino (`app/lib/klaro/i18n.ts`).
+Patient-only, senior-friendly phone web app; English and Cebuano (`app/lib/klaro/i18n.ts`).
 
 - No login, one patient per phone: all records stay in the browser (`app/lib/klaro/store.ts`), not SQL. This is deliberate and overrides the SQL rule above.
 - A medicine enters the tracker only through `confirmByDoctor()`, after patient review.
