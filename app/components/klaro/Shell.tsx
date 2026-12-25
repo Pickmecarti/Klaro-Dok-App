@@ -168,7 +168,7 @@ function LanguageButton() {
   return (
     <button
       type="button"
-      onClick={() => update(() => ({ lang: lang === "en" ? "ceb" : "en" }))}
+      onClick={() => update(() => ({ lang: lang === "en" ? "fil" : "en" }))}
       className="flex min-h-12 items-center gap-2 rounded-full border-2 bg-card px-4 text-lg font-bold"
     >
       <IconLanguage aria-hidden /> {t("otherLang")}

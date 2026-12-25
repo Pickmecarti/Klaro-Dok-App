@@ -54,7 +54,7 @@ export default function MedicinesRoute() {
       )}
       {removing && (
         <Modal>
-          <p className="text-2xl font-bold">{t("removeAsk")}</p>
+          <p className="text-2xl font-bold">{t("stopMedAsk")}</p>
           <Big onClick={() => setRemoving(null)}>{t("cancel")}</Big>
           <Big
             variant="secondary"
