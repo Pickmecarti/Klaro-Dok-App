@@ -58,16 +58,17 @@ function matchesPathPrefix(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
+const VIEWS: Record<string, string> = {
+  home: "/",
+  appointments: "/appointments",
+  scan: "/scan",
+  medicines: "/medicines",
+};
+
 function viewForPath(pathname: string): string {
-  if (pathname === "/") return "home";
-  return "home";
+  return Object.keys(VIEWS).find((v) => VIEWS[v] === pathname) ?? "home";
 }
 
 function pathForView(view?: string): string {
-  switch (view) {
-    case "home":
-      return "/";
-    default:
-      return "/";
-  }
+  return VIEWS[view ?? "home"] ?? "/";
 }
