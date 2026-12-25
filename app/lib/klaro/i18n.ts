@@ -25,6 +25,8 @@ const words = {
   scanRx: ["Scan prescription", "I-scan ang reseta"],
   iTookIt: ["I took it", "Nainom ko na"],
   takenAt: ["Taken", "Nainom na"],
+  undo: ["Undo", "Bawiin"],
+  undoHelp: ["You can undo this for 10 minutes.", "Puwedeng bawiin ito sa loob ng 10 minuto."],
   medTaken: ["Medicine taken", "Nainom na ang gamot"],
   ok: ["OK", "OK"],
   later: ["Remind me later", "Ipaalala mamaya"],

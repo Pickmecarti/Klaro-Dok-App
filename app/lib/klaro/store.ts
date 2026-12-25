@@ -138,11 +138,27 @@ export function upcomingAppointments(s: KlaroState) {
     .sort((a, b) => at(a.date, a.time) - at(b.date, b.time));
 }
 
+export const UNDO_MS = 10 * 60 * 1000;
+export const canUndo = (takenAt: number, now = Date.now()) =>
+  now - takenAt < UNDO_MS;
+
 export function markTaken(id: string, date: string, time: string) {
+  const key = doseKey(id, date, time);
+  if (load().taken[key]) return;
   update((s) => ({
-    taken: { ...s.taken, [doseKey(id, date, time)]: Date.now() },
+    taken: { ...s.taken, [key]: Date.now() },
     popup: null,
   }));
+}
+
+export function undoTaken(id: string, date: string, time: string) {
+  const key = doseKey(id, date, time);
+  const takenAt = load().taken[key];
+  if (!takenAt || !canUndo(takenAt)) return;
+  update((s) => {
+    const { [key]: _, ...taken } = s.taken;
+    return { taken };
+  });
 }
 
 export function isDraftComplete(d: Draft) {
